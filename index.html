@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de Analisis Publicitario - Sesion 7 - EconoVida</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--viu:#F26522;--viu-light:#FEE8D6;--viu-dark:#c04d10;--bg:#F7F3EF;--white:#FFFFFF;--text:#1A1A2E;--muted:#6B7280;--border:#E5E0D8;--line:#D1C9BF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+
+/* HEADER */
+.header{background:var(--viu);box-shadow:0 2px 12px rgba(242,101,34,.3)}
+.hi{max-width:900px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:12px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:white}
+.logo span{color:var(--viu-light)}
+.hsep{color:rgba(255,255,255,.4)}
+.htitle{font-size:12px;color:rgba(255,255,255,.85)}
+.hbtns{margin-left:auto;display:flex;gap:8px}
+.hbtn{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:5px 14px;font-family:'Syne',sans-serif;font-weight:600;font-size:11px;cursor:pointer;transition:background .2s}
+.hbtn:hover{background:rgba(255,255,255,.25)}
+.hbtn.neae-on{background:rgba(255,255,255,.35)}
+
+/* WRAP */
+.wrap{max-width:900px;margin:0 auto;padding:28px 24px 48px}
+
+/* DOC HEADER */
+.doc-head{background:white;border-radius:14px;padding:20px 24px;border-left:5px solid var(--viu);box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:24px}
+.doc-head h1{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--viu);margin-bottom:3px}
+.doc-head p{font-size:12px;color:var(--muted)}
+
+/* DATOS */
+.datos-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px}
+.dato{background:white;border-radius:10px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.dato label{font-size:10px;font-weight:700;color:var(--viu);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+.dato-linea{border-bottom:1.5px solid var(--line);height:22px}
+
+/* REFERENCIA TECNICAS */
+.ref-box{background:white;border-radius:12px;padding:14px 18px;margin-bottom:24px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.ref-title{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--viu);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.ref-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ref-item{background:var(--viu-light);border-radius:8px;padding:8px 10px;text-align:center}
+.ref-emoji{font-size:16px;display:block;margin-bottom:3px}
+.ref-nombre{font-size:10px;font-weight:600;color:var(--viu-dark);line-height:1.3}
+
+/* ANUNCIO CARD */
+.anuncio-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);margin-bottom:20px;border:1.5px solid var(--border)}
+.anuncio-head{background:var(--viu);padding:11px 18px;display:flex;align-items:center;justify-content:space-between}
+.anuncio-num{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:white}
+.anuncio-label{font-size:11px;color:rgba(255,255,255,.75)}
+.anuncio-body{padding:18px}
+
+/* CAMPOS STD */
+.campo{margin-bottom:16px}
+.campo label{font-size:11px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:6px}
+.campo .linea{border-bottom:1.5px solid var(--line);height:24px;margin-bottom:4px}
+.campo .lineas2{border-bottom:1.5px solid var(--line);height:24px;margin-bottom:4px}
+.campo-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ESCALA */
+.escala-row{display:flex;gap:8px;margin-top:6px}
+.escala-opt{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:8px 6px;text-align:center;cursor:pointer;transition:all .2s;font-size:11px;font-weight:600;color:var(--muted)}
+.escala-opt:hover{border-color:var(--viu);background:var(--viu-light);color:var(--viu-dark)}
+.escala-opt input{display:none}
+.escala-opt.selected{border-color:var(--viu);background:var(--viu-light);color:var(--viu-dark)}
+
+/* CAMPOS NEAE */
+.neae-campo{margin-bottom:14px;display:none}
+.neae-campo label{font-size:11px;font-weight:700;color:#6C3483;text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:6px}
+.neae-opts{display:flex;gap:8px;flex-wrap:wrap}
+.neae-opt{border:1.5px solid #C39BD3;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:12px;font-weight:500;color:#6C3483;background:#F5EEF8;transition:all .2s}
+.neae-opt:hover,.neae-opt.selected{background:#E8DAEF;border-color:#8E44AD}
+.neae-linea{border-bottom:1.5px solid #C39BD3;height:22px;margin-bottom:4px}
+.neae-badge{display:inline-block;background:#E8DAEF;color:#6C3483;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:8px;font-family:'Syne',sans-serif}
+
+/* SEPARADOR */
+.sep{display:flex;align-items:center;gap:10px;margin:20px 0 16px}
+.sep-line{flex:1;height:1px;background:var(--border)}
+.sep-text{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+
+@media print{
+  body{background:white}
+  .header,.hbtns{display:none!important}
+  .wrap{padding:0;max-width:100%}
+  .anuncio-card,.dato,.ref-box{box-shadow:none;border:1px solid #ddd}
+  .doc-head{box-shadow:none;border:1px solid #ddd}
+  @page{margin:12mm;size:A4}
+  .anuncio-card{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="hi">
+    <div class="logo">Econo<span>Vida</span></div>
+    <div class="hsep">|</div>
+    <div class="htitle">Sesion 7 - Ficha de Analisis Publicitario</div>
+    <div class="hbtns">
+      <button class="hbtn" id="btn-neae" onclick="toggleNeae()">Version NEAE</button>
+      <button class="hbtn" onclick="window.print()">Imprimir</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- CABECERA DEL DOCUMENTO -->
+  <div class="doc-head">
+    <h1>Ficha de Analisis Publicitario</h1>
+    <p>Sesion 7 - Taller de Emprendimiento y Finanzas Personales - 3 ESO - IES Miguel Hernandez, Ocana (Toledo)</p>
+  </div>
+
+  <!-- DATOS DEL ALUMNO -->
+  <div class="datos-row">
+    <div class="dato"><label>Nombre y apellidos</label><div class="dato-linea"></div></div>
+    <div class="dato"><label>Familia EconoVida</label><div class="dato-linea"></div></div>
+    <div class="dato"><label>Fecha</label><div class="dato-linea"></div></div>
+  </div>
+
+  <!-- REFERENCIA DE TECNICAS -->
+  <div class="ref-box">
+    <div class="ref-title">Tecnicas publicitarias — referencia rapida</div>
+    <div class="ref-grid">
+      <div class="ref-item"><span class="ref-emoji">⏰</span><div class="ref-nombre">Urgencia artificial</div></div>
+      <div class="ref-item"><span class="ref-emoji">⚠️</span><div class="ref-nombre">Escasez</div></div>
+      <div class="ref-item"><span class="ref-emoji">👨‍⚕️</span><div class="ref-nombre">Autoridad</div></div>
+      <div class="ref-item"><span class="ref-emoji">👥</span><div class="ref-nombre">Pertenencia social</div></div>
+      <div class="ref-item"><span class="ref-emoji">💰</span><div class="ref-nombre">Precio psicologico</div></div>
+    </div>
+  </div>
+
+  <!-- ANUNCIO 1 -->
+  <div class="anuncio-card">
+    <div class="anuncio-head">
+      <span class="anuncio-num">Anuncio 1</span>
+      <span class="anuncio-label">Completa todos los campos</span>
+    </div>
+    <div class="anuncio-body">
+
+      <!-- STD -->
+      <div class="std-block">
+        <div class="campo-2col">
+          <div class="campo">
+            <label>Marca / Producto</label>
+            <div class="linea"></div>
+          </div>
+          <div class="campo">
+            <label>Eslogan o mensaje principal</label>
+            <div class="linea"></div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Tecnica o tecnicas de persuasion identificadas</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Explica como funciona la tecnica en este anuncio</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Publico objetivo — a quien va dirigido</label>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>El producto responde a una necesidad o a un deseo</label>
+          <div class="escala-row">
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Necesidad clara</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Depende del contexto</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Deseo</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">No queda claro</div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Justifica tu respuesta</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Influiria este anuncio en las decisiones de tu familia EconoVida? Por que?</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+      </div>
+
+      <!-- NEAE -->
+      <div class="neae-block" style="display:none">
+        <span class="neae-badge">Version adaptada</span>
+
+        <div class="neae-campo" style="display:block">
+          <label>Marca y producto del anuncio</label>
+          <div class="neae-linea"></div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>Que tecnica usa este anuncio? Marca la que veas</label>
+          <div class="neae-opts">
+            <div class="neae-opt" onclick="selNeae(this)">Urgencia — te mete prisa</div>
+            <div class="neae-opt" onclick="selNeae(this)">Escasez — dice que quedan pocas unidades</div>
+            <div class="neae-opt" onclick="selNeae(this)">Autoridad — usa un experto o medico</div>
+            <div class="neae-opt" onclick="selNeae(this)">Pertenencia — dice que todos lo tienen</div>
+            <div class="neae-opt" onclick="selNeae(this)">Precio — hace que parezca mas barato</div>
+          </div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>El producto es una necesidad o un deseo para tu familia?</label>
+          <div class="neae-opts">
+            <div class="neae-opt" onclick="selNeae(this)">Necesidad</div>
+            <div class="neae-opt" onclick="selNeae(this)">Deseo</div>
+            <div class="neae-opt" onclick="selNeae(this)">No estoy seguro</div>
+          </div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>Compraria tu familia este producto? Por que?</label>
+          <div class="neae-linea"></div>
+          <div class="neae-linea"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ANUNCIO 2 -->
+  <div class="anuncio-card">
+    <div class="anuncio-head">
+      <span class="anuncio-num">Anuncio 2</span>
+      <span class="anuncio-label">Completa todos los campos</span>
+    </div>
+    <div class="anuncio-body">
+
+      <div class="std-block">
+        <div class="campo-2col">
+          <div class="campo">
+            <label>Marca / Producto</label>
+            <div class="linea"></div>
+          </div>
+          <div class="campo">
+            <label>Eslogan o mensaje principal</label>
+            <div class="linea"></div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Tecnica o tecnicas de persuasion identificadas</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Explica como funciona la tecnica en este anuncio</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Publico objetivo — a quien va dirigido</label>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>El producto responde a una necesidad o a un deseo</label>
+          <div class="escala-row">
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Necesidad clara</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Depende del contexto</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Deseo</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">No queda claro</div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Justifica tu respuesta</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Influiria este anuncio en las decisiones de tu familia EconoVida? Por que?</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+      </div>
+
+      <div class="neae-block" style="display:none">
+        <span class="neae-badge">Version adaptada</span>
+
+        <div class="neae-campo" style="display:block">
+          <label>Marca y producto del anuncio</label>
+          <div class="neae-linea"></div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>Que tecnica usa este anuncio? Marca la que veas</label>
+          <div class="neae-opts">
+            <div class="neae-opt" onclick="selNeae(this)">Urgencia — te mete prisa</div>
+            <div class="neae-opt" onclick="selNeae(this)">Escasez — dice que quedan pocas unidades</div>
+            <div class="neae-opt" onclick="selNeae(this)">Autoridad — usa un experto o medico</div>
+            <div class="neae-opt" onclick="selNeae(this)">Pertenencia — dice que todos lo tienen</div>
+            <div class="neae-opt" onclick="selNeae(this)">Precio — hace que parezca mas barato</div>
+          </div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>El producto es una necesidad o un deseo para tu familia?</label>
+          <div class="neae-opts">
+            <div class="neae-opt" onclick="selNeae(this)">Necesidad</div>
+            <div class="neae-opt" onclick="selNeae(this)">Deseo</div>
+            <div class="neae-opt" onclick="selNeae(this)">No estoy seguro</div>
+          </div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>Compraria tu familia este producto? Por que?</label>
+          <div class="neae-linea"></div>
+          <div class="neae-linea"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ANUNCIO 3 -->
+  <div class="anuncio-card">
+    <div class="anuncio-head">
+      <span class="anuncio-num">Anuncio 3</span>
+      <span class="anuncio-label">Completa todos los campos</span>
+    </div>
+    <div class="anuncio-body">
+
+      <div class="std-block">
+        <div class="campo-2col">
+          <div class="campo">
+            <label>Marca / Producto</label>
+            <div class="linea"></div>
+          </div>
+          <div class="campo">
+            <label>Eslogan o mensaje principal</label>
+            <div class="linea"></div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Tecnica o tecnicas de persuasion identificadas</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Explica como funciona la tecnica en este anuncio</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Publico objetivo — a quien va dirigido</label>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>El producto responde a una necesidad o a un deseo</label>
+          <div class="escala-row">
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Necesidad clara</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Depende del contexto</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">Deseo</div>
+            <div class="escala-opt" onclick="sel(this)"><input type="radio">No queda claro</div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Justifica tu respuesta</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+
+        <div class="campo">
+          <label>Influiria este anuncio en las decisiones de tu familia EconoVida? Por que?</label>
+          <div class="linea"></div>
+          <div class="linea"></div>
+        </div>
+      </div>
+
+      <div class="neae-block" style="display:none">
+        <span class="neae-badge">Version adaptada</span>
+
+        <div class="neae-campo" style="display:block">
+          <label>Marca y producto del anuncio</label>
+          <div class="neae-linea"></div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>Que tecnica usa este anuncio? Marca la que veas</label>
+          <div class="neae-opts">
+            <div class="neae-opt" onclick="selNeae(this)">Urgencia — te mete prisa</div>
+            <div class="neae-opt" onclick="selNeae(this)">Escasez — dice que quedan pocas unidades</div>
+            <div class="neae-opt" onclick="selNeae(this)">Autoridad — usa un experto o medico</div>
+            <div class="neae-opt" onclick="selNeae(this)">Pertenencia — dice que todos lo tienen</div>
+            <div class="neae-opt" onclick="selNeae(this)">Precio — hace que parezca mas barato</div>
+          </div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>El producto es una necesidad o un deseo para tu familia?</label>
+          <div class="neae-opts">
+            <div class="neae-opt" onclick="selNeae(this)">Necesidad</div>
+            <div class="neae-opt" onclick="selNeae(this)">Deseo</div>
+            <div class="neae-opt" onclick="selNeae(this)">No estoy seguro</div>
+          </div>
+        </div>
+
+        <div class="neae-campo" style="display:block">
+          <label>Compraria tu familia este producto? Por que?</label>
+          <div class="neae-linea"></div>
+          <div class="neae-linea"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+var isNeae = false;
+
+function toggleNeae(){
+  isNeae = !isNeae;
+  var btn = document.getElementById('btn-neae');
+  btn.textContent = isNeae ? 'Version estandar' : 'Version NEAE';
+  btn.classList.toggle('neae-on', isNeae);
+  document.querySelectorAll('.std-block').forEach(function(el){ el.style.display = isNeae ? 'none' : 'block'; });
+  document.querySelectorAll('.neae-block').forEach(function(el){ el.style.display = isNeae ? 'block' : 'none'; });
+}
+
+function sel(el){
+  var parent = el.closest('.escala-row');
+  parent.querySelectorAll('.escala-opt').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+
+function selNeae(el){
+  var parent = el.closest('.neae-opts');
+  parent.querySelectorAll('.neae-opt').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+</script>
+</body>
+</html>
